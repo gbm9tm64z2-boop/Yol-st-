@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4c627ef0-2e09-403e-9b85-b53fd775f287
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Yol üstü — Sərnişin</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yol üstü">
+<meta name="theme-color" content="#17212b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+:root{--bg:#eef1ec;--card:#fff;--tx:#17212b;--mu:#5d6b78;--ac:#ffc21a;--onac:#17212b;--ok:#13804a;--wa:#a86500;--no:#c23a2e;--bd:#d6dcd3;--tab:#17212b;--tabtx:#e9edf0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#1a242d;--tx:#eef2f5;--mu:#93a2af;--ok:#43c985;--wa:#f0b24a;--no:#ff7b6e;--bd:#2c3945;--tab:#0a0f14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171e;--card:#1a242d;--tx:#eef2f5;--mu:#93a2af;--ok:#43c985;--wa:#f0b24a;--no:#ff7b6e;--bd:#2c3945;--tab:#0a0f14;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 110px}
+h1{font-size:28px;margin:8px 0 4px;letter-spacing:-.01em}
+.mu{color:var(--mu);font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0;width:100%;text-align:left;color:inherit;font:inherit;display:block}
+.route{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.route b{font-size:19px}.ar{margin:0 6px;color:var(--mu)}
+.pr{background:var(--ac);color:var(--onac);border-radius:12px;padding:8px 12px;font-weight:800;font-size:26px;line-height:1;text-align:center;min-width:84px}
+.pr small{display:block;font-size:12px;font-weight:700;margin-top:3px}
+.bd{display:inline-block;margin-top:6px;font-weight:700;font-size:15px}
+.bd.ok{color:var(--ok)}.bd.wa{color:var(--wa)}.bd.no{color:var(--no)}
+.chips{display:flex;gap:8px;margin:12px 0;overflow-x:auto}
+.chip{min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:700}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.btn{display:block;width:100%;min-height:62px;border-radius:18px;border:2px solid var(--tx);font:inherit;font-size:20px;font-weight:800;margin:12px 0;color:var(--tx);background:transparent}
+.btn.pri{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.btn:disabled{opacity:.45}
+.sel{width:100%;min-height:58px;border-radius:16px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:18px;font-weight:600;padding:0 12px;margin:6px 0 4px}
+.seats{display:flex;gap:10px;margin-bottom:10px}
+.seats i{width:44px;height:44px;border-radius:12px;display:block}
+.seats .fr{border:3px solid var(--ok)}.seats .tk{background:var(--mu);opacity:.55}
+.big{font-size:24px;font-weight:800;margin:6px 0}
+.step{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;font-size:20px}
+.sb{width:64px;height:64px;border-radius:50%;border:2px solid var(--tx);background:transparent;color:var(--tx);font-size:32px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 8px;text-align:center}
+.st b{display:block;font-size:24px}.st span{font-size:13px;color:var(--mu)}
+.st.hi{background:var(--ac);color:var(--onac);border-color:var(--ac)}.st.hi span{color:var(--onac)}
+.trip{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bd);font-size:16px}
+.trip:first-of-type{border-top:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--tab);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--tabtx);opacity:.65;font:inherit;font-size:14px;font-weight:700;border-radius:14px}
+nav button span{display:block;font-size:24px;line-height:1.1}
+nav button.on{opacity:1;background:rgba(255,194,26,.2);color:#ffc21a}
+.plate{display:inline-block;position:relative;background:#fff;color:#17212b;border:2px solid #17212b;border-radius:6px;padding:1px 8px 1px 24px;font:700 14px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.plate:before{content:"AZ";position:absolute;left:0;top:0;bottom:0;width:17px;background:#1f5fbf;color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;border-radius:3px 0 0 3px}
+.plate.lg{font-size:26px;padding-left:38px}.plate.lg:before{width:28px;font-size:12px}
+.inp{width:100%;min-height:58px;border-radius:16px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:22px;font-weight:700;letter-spacing:.06em;padding:0 14px;margin:8px 0 4px}
+.er{color:var(--no);font-size:15px;min-height:20px}
+.det{margin-top:12px}
+.map{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--bd);margin:10px 0}
+.map .land{fill:var(--card)}.map .sea{fill:#4a8fb8;opacity:.3}.map .sl{font-size:8px;fill:var(--mu);font-style:italic}
+.map .rl{fill:none;stroke:var(--mu);stroke-width:1.5;opacity:.45;stroke-dasharray:3 3}
+.map .ro{fill:none;stroke:var(--tx);stroke-width:6;stroke-linecap:round}
+.map .rs{fill:none;stroke:var(--ac);stroke-width:3.5;stroke-linecap:round}
+.map .pin{cursor:pointer}.map .pin circle{fill:var(--mu)}.map .pin.pa circle{fill:var(--ok)}.map .pin.pb circle{fill:var(--ac);stroke:var(--tx);stroke-width:1.5}
+.map .pin text{font-size:7.5px;fill:var(--tx);text-anchor:middle}.map .pin .ab{fill:#fff;font-weight:800;font-size:8px}.map .pin.pb .ab{fill:var(--onac)}
+.map .tag rect{fill:#fff;stroke:#17212b;stroke-width:1.2}.map .tag text{font-size:8.5px;font-weight:800;fill:#17212b;text-anchor:middle}
+.map .pin circle.h{fill:transparent;stroke:none}
+[hidden]{display:none!important}
+#map{height:320px;border-radius:18px;border:1px solid var(--bd);margin:10px 0;z-index:0}
+.nomap{display:flex;height:100%;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--mu)}
+.fld{display:flex;align-items:center;gap:8px;margin:8px 0}.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.in{flex:1;min-width:0;min-height:54px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:17px;padding:0 12px}.in.act{border-color:var(--ac)}
+.sq{width:54px;min-height:54px;margin:0;padding:0;flex:none;font-size:22px;display:block}
+#sug .sg{padding:14px 8px;border-top:1px solid var(--bd);font-size:16px;background:var(--card);cursor:pointer}
+.pin{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.sm{display:inline-block;width:auto;min-height:48px;margin:0;font-size:17px;padding:0 18px}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nb{background:var(--no);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:4px}
+.card.on{border-color:var(--ac)}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:999;background:var(--ok);color:#fff;padding:12px 18px;border-radius:999px;font-size:16px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+.toast.bad{background:var(--no)}.toast.show{opacity:1}
+.sel2{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:17px;padding:0 10px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}</style></head><body><main id="app"><section id="v-routes"><h1>Yol üstü</h1><div class="mu">Marşrutu seç. Qiymət kilometrə görə hesablanır (təxmini, demo).</div><div id="rl"></div></section><section id="v-seat" hidden><h1>Yer axtar</h1><div class="fld"><i class="dot" style="background:#13804a"></i><input id="fA" class="in" placeholder="Haradan (ünvan yaz və ya xəritədə toxun)" autocomplete="off"><button id="loc" class="btn sq" aria-label="Mənim yerim">📍</button></div><div class="fld"><i class="dot" style="background:#c23a2e"></i><input id="fB" class="in" placeholder="Hara" autocomplete="off"></div><div id="sug"></div><div id="map"></div><div class="chips" id="modes"><button class="chip on" data-m="auto" onclick="setMode('auto')">Avto</button><button class="chip" data-m="city" onclick="setMode('city')">Şəhərdaxili</button><button class="chip" data-m="inter" onclick="setMode('inter')">Şəhərlərarası</button></div><div class="card" id="info"></div><div id="drivers"></div></section><section id="v-my" hidden><h1>Sifarişlərim</h1><div id="ol"></div></section><nav><button data-t="routes" onclick="go('routes')"><span>🚏</span>Marşrutlar</button><button data-t="seat" onclick="go('seat')"><span>💺</span>Yer axtar</button><button data-t="my" onclick="go('my')"><span>📨</span>Sifarişlərim</button></nav></main><div id="toast" class="toast"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>/* ===== ÜMUMİ ÇEKİRDƏK: tarif, məsafə, marşrut (OSRM), axtarış (Nominatim), xəritə (Leaflet + OpenStreetMap) ===== */
+const RATES={city:0.17,t1:0.07,t1km:70,t2:0.05};   // AZN / km: burada dəyişdirilir
+const fare=(km,m)=>m==="city"?km*RATES.city:Math.min(km,RATES.t1km)*RATES.t1+Math.max(0,km-RATES.t1km)*RATES.t2;
+const money=v=>(Math.round(v*100)/100).toFixed(2).replace(".",",")+" AZN";
+const MODES={city:"Şəhərdaxili",inter:"Şəhərlərarası"};
+const CITIES={"Bakı":[40.41,49.87],"Xırdalan":[40.45,49.75],"Sumqayıt":[40.59,49.67],"Quba":[41.36,48.51],"Xaçmaz":[41.46,48.80],"Şamaxı":[40.63,48.64],"Qəbələ":[40.98,47.85],"Şəki":[41.19,47.17],"Zaqatala":[41.63,46.64],"Gəncə":[40.68,46.36],"Mingəçevir":[40.77,47.05],"Yevlax":[40.62,47.15],"Şirvan":[39.93,48.93],"Salyan":[39.60,48.98],"Masallı":[39.03,48.66],"Lənkəran":[38.75,48.85],"Astara":[38.46,48.87],"Naxçıvan":[39.21,45.41]};
+const hav=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const near=ll=>Object.keys(CITIES).reduce((m,n)=>hav(ll,CITIES[n])<hav(ll,CITIES[m])?n:m);
+const autoMode=(a,b)=>Object.values(CITIES).some(c=>hav(a,c)<15&&hav(b,c)<15)?"city":"inter";
+/* Marşrut xətti: along(p) = nöqtənin xəttə proyeksiyası (yol km + xətdən məsafə), at(s) = s km-dəki nöqtə */
+function mkLine(pts){const cum=[0],L=p=>[p[1]*84.6,p[0]*111.2];
+ for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));
+ return{pts,total:cum[cum.length-1],
+  along(p){let best={off:1e9,s:0};const q=L(p);
+   for(let i=1;i<pts.length;i++){const u=L(pts[i-1]),v=L(pts[i]),dx=v[0]-u[0],dy=v[1]-u[1],l2=dx*dx+dy*dy||1,
+    t=Math.max(0,Math.min(1,((q[0]-u[0])*dx+(q[1]-u[1])*dy)/l2)),off=Math.hypot(q[0]-u[0]-t*dx,q[1]-u[1]-t*dy);
+    if(off<best.off)best={off,s:cum[i-1]+t*(cum[i]-cum[i-1])}}return best},
+  at(s){s=Math.max(0,Math.min(this.total,s));let i=1;while(i<cum.length-1&&cum[i]<s)i++;
+   const t=(s-cum[i-1])/((cum[i]-cum[i-1])||1),u=pts[i-1],v=pts[i];return[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t]}}}
+async function route(a,b){try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`),j=await r.json(),x=j.routes[0];
+  return{line:mkLine(x.geometry.coordinates.map(c=>[c[1],c[0]])),km:x.distance/1000,min:x.duration/60,real:true}}
+ catch(e){const l=mkLine([a,b]);return{line:l,km:l.total*1.25,min:l.total*1.25*0.86,real:false}}}
+const AZB="44.7,38.3,50.9,42.0";
+const lbl=p=>[p.name||p.street,p.city||p.county||p.state].filter((x,i,a)=>x&&a.indexOf(x)===i).join(", ");
+async function geo(q){
+ try{const r=await fetch(`https://photon.komoot.io/api/?limit=8&bbox=${AZB}&q=${encodeURIComponent(q)}`),j=await r.json();
+  const l=j.features.filter(f=>f.properties.countrycode==="AZ").slice(0,5).map(f=>({n:lbl(f.properties),ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]]}));if(l.length)return l}catch(e){}
+ try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=az&q=${encodeURIComponent(q)}`);return(await r.json()).map(x=>({n:x.display_name.split(",").slice(0,2).join(","),ll:[+x.lat,+x.lon]}))}catch(e){return null}}
+async function rev(ll){
+ try{const r=await fetch(`https://photon.komoot.io/reverse?lon=${ll[1]}&lat=${ll[0]}`),f=(await r.json()).features[0];if(f)return lbl(f.properties)}catch(e){}
+ try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=16&lat=${ll[0]}&lon=${ll[1]}`);return((await r.json()).display_name||"").split(",").slice(0,2).join(",")}catch(e){return""}}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const plateHTML=p=>`<span class="plate-badge"><span class="plate-az">AZ</span>${p}</span>`;
+function toast(m,bad){const t=$("toast");t.textContent=m;t.classList.toggle("bad",!!bad);t.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove("show"),2600)}
+let _mapFitted=false;
+function initMap(){
+ if(typeof L==="undefined"){$("map").innerHTML='<div class="nomap">Xəritə üçün internet lazımdır. İnternetə qoşulub səhifəni yenidən aç.</div>';return null}
+ const m=L.map("map",{zoomControl:true,center:[40.4093,49.8671],zoom:7});
+ const LAYERS=[
+  {url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",opts:{maxZoom:19,attribution:"© OpenStreetMap"}},
+  {url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",opts:{maxZoom:19,attribution:"© Esri"}},
+  {url:"https://a.tile.opentopomap.org/{z}/{x}/{y}.png",opts:{maxZoom:17,attribution:"© OpenTopoMap"}}
+ ];
+ let li=0,bad=0,t=null;
+ function useLayer(i){
+  if(t)m.removeLayer(t);
+  bad=0;
+  t=L.tileLayer(LAYERS[i].url,LAYERS[i].opts).addTo(m);
+  t.on("tileerror",()=>{
+   bad++;
+   if(bad>=6){
+    if(li+1<LAYERS.length){li++;useLayer(li)}
+    else if(bad===6)toast("Xəritə şəkilləri yüklənmədi. Faylı Safari/Chrome-da açın",true)
+   }
+  });
+ }
+ useLayer(0);
+ return m}
+const icon=c=>L.divIcon({className:"",html:`<div class="pin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]});
+const fit=(map,pts)=>map.fitBounds(L.latLngBounds(pts),{padding:[30,30]});
+/* Nöqtə seçimi: ünvan axtar, xəritəyə toxun, pini sürüşdür, 📍 mənim yerim */
+function PointPicker(map,onChange){
+ const S={A:null,B:null},mk={};let cur="A",list=[],tm;
+ const setCur=c=>{cur=c;$("fA").classList.toggle("act",c==="A");$("fB").classList.toggle("act",c==="B")};
+ async function set(k,ll,name){S[k]=ll;
+  if(mk[k])mk[k].setLatLng(ll);else{mk[k]=L.marker(ll,{draggable:true,icon:icon(k==="A"?"#10b981":"#ef4444")}).addTo(map);mk[k].on("dragend",()=>{const p=mk[k].getLatLng();set(k,[p.lat,p.lng])})}
+  $("f"+k).value=name||`${ll[0].toFixed(4)}, ${ll[1].toFixed(4)}`;onChange(S);
+  if(!name){const n=await rev(ll);if(n&&S[k]===ll)$("f"+k).value=n}}
+ const next=()=>{if(cur==="A"&&!S.B)setCur("B")};
+ map.on("click",e=>{set(cur,[e.latlng.lat,e.latlng.lng]);next();$("sug").innerHTML=""});
+ for(const k of["A","B"]){const f=$("f"+k);f.onfocus=()=>setCur(k);f.oninput=()=>{clearTimeout(tm);const q=f.value.trim();if(q.length<3){$("sug").innerHTML="";return}
+  tm=setTimeout(async()=>{const g=await geo(q);list=g||[];$("sug").innerHTML=g===null?'<div class="sg">Axtarış xidməti cavab vermir. Xəritədə toxunaraq işarələ.</div>':list.map((x,i)=>`<div class="sg" data-i="${i}">${x.n}</div>`).join("")||'<div class="sg">Tapılmadı. Başqa cür yaz və ya xəritədə toxun.</div>';},500)}}
+ $("sug").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;const x=list[i];set(cur,x.ll,x.n);map.setView(x.ll,13);$("sug").innerHTML="";next()};
+ $("loc").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];set(cur,ll);map.setView(ll,14);next()},()=>toast("Yerinizi almaq olmadı, ünvanı yazın",true)):toast("Brauzer yer məlumatını dəstəkləmir",true);
+ setCur("A");return{S,set,setCur}}
+
+/* ===== MESAJLAŞMA (ntfy.sh açıq xidməti; sınaq üçün, real tətbiqdə öz serveriniz) ===== */
+const NTFY="https://ntfy.sh/yolustu-v1-",pk=p=>p.replace(/[^A-Z0-9]/g,"");
+const pub=(t,o)=>fetch(NTFY+t,{method:"POST",body:JSON.stringify(o)}).then(r=>r.ok).catch(()=>false);
+function sub(t,cb){try{const es=new EventSource(NTFY+t+"/sse");es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message")cb(JSON.parse(m.message))}catch(x){}};return es}catch(e){return null}}
+async function poll(t,since){try{const tx=await(await fetch(`${NTFY}${t}/json?poll=1&since=${since}`)).text();
+ return tx.trim().split("\n").filter(Boolean).map(l=>{try{const m=JSON.parse(l);return m.event==="message"?JSON.parse(m.message):null}catch(e){return null}}).filter(Boolean)}catch(e){return[]}}
+const nav=t=>{["routes","seat","my","route","inbox","earn"].forEach(x=>{const v=$("v-"+x);if(v)v.hidden=x!==t;const b=document.querySelector(`nav [data-t="${x}"]`);if(b)b.classList.toggle("on",x===t)});window.scrollTo(0,0);if((t==="seat"||t==="route")&&map)setTimeout(()=>{map.invalidateSize(true);if(!_mapFitted&&!(typeof PK!=="undefined"&&PK&&(PK.S.A||PK.S.B))){map.fitBounds([[38.4,44.8],[41.9,50.4]]);_mapFitted=true}},150)};
+
+/* ===== SƏRNİŞİN PROQRAMI ===== */
+const map=initMap();
+const PAIRS=[["Bakı","Sumqayıt"],["Bakı","Xırdalan"],["Bakı","Şamaxı"],["Bakı","Quba"],["Bakı","Şəki"],["Bakı","Gəncə"],["Bakı","Lənkəran"],["Bakı","Zaqatala"]];
+const DEMO=[["Bakı","Quba","99-AA-123","Hyundai Sonata, gümüşü",3],["Bakı","Gəncə","10-BX-408","Kia Rio, ağ",2],["Bakı","Lənkəran","90-KL-884","Toyota Prius, ağ",4],["Bakı","Şəki","77-MM-512","Chevrolet Cobalt, boz",0],["Bakı","Zaqatala","10-DK-273","Nissan Sentra, qara",2]]
+ .map(([a,b,plate,car,seats])=>({a:CITIES[a],b:CITIES[b],plate,car,seats,demo:1,line:mkLine([CITIES[a],CITIES[b]])}));
+let live=[],rt=null,mode="auto",curM="inter",selD=-1,layer=null,dl=null,PK=null,rows=[],orders=LS.get("mt.orders",[]);const cache={};
+const ALL=()=>[...live,...DEMO.filter(d=>!live.some(x=>x.plate===d.plate))];
+const match=(A,B)=>ALL().map(d=>{const a=d.line.along(A),b=d.line.along(B);return{d,a,b,dk:b.s-a.s}}).filter(x=>x.a.off<=5&&x.b.off<=5&&x.dk>1);
+const go=nav;
+if(map){PK=PointPicker(map,onPts);DEMO.forEach(async d=>{d.line=(await route(d.a,d.b)).line;ui()})}
+async function refreshDrivers(){const by={};(await poll("drivers","3m")).forEach(m=>{if(m.plate&&(!by[m.plate]||m.ts>=by[m.plate].ts))by[m.plate]=m});
+ live=[];for(const m of Object.values(by)){if(m.t!=="drv")continue;const k=m.plate+m.a+m.b;
+  if(!cache[k]){cache[k]=mkLine([m.a,m.b]);route(m.a,m.b).then(r=>{cache[k]=r.line;live.forEach(x=>{if(x.key===k)x.line=r.line});ui()})}
+  live.push({...m,key:k,line:cache[k],demo:0})}ui()}
+setInterval(refreshDrivers,12000);refreshDrivers();
+function pickRoute(i){if(!PK){toast("Xəritə yüklənməyib, internetə baxın",true);return}const[a,b]=PAIRS[i];go("seat");PK.set("B",CITIES[b],b);PK.set("A",CITIES[a],a)}
+async function onPts(S){selD=-1;rt=null;if(layer){map.removeLayer(layer);layer=null}
+ if(S.A&&S.B){ui();const a=S.A,b=S.B,r=await route(a,b);if(S.A!==a||S.B!==b)return;rt=r;
+  layer=L.layerGroup([L.polyline(r.line.pts,{color:"#17212b",weight:9,opacity:.8}),L.polyline(r.line.pts,{color:"#ffc21a",weight:5})]).addTo(map);fit(map,r.line.pts)}
+ ui()}
+function setMode(m){mode=m;document.querySelectorAll("#modes .chip").forEach(c=>c.classList.toggle("on",c.dataset.m===m));ui()}
+function renderRoutes(){$("rl").innerHTML=PAIRS.map(([a,b],i)=>{const A=CITIES[a],B=CITIES[b],km=hav(A,B)*1.25,m=autoMode(A,B),n=match(A,B).length;
+ return`<div class="card route" onclick="pickRoute(${i})"><div><b>${a}</b><span class="ar">→</span><b>${b}</b><div class="mu">~${km.toFixed(0)} km · ${MODES[m]}</div><span class="bd ${n?"ok":"no"}">${n?n+" sürücü yolda":"Hələ sürücü yoxdur"}</span></div><div class="pr">${money(fare(km,m)).replace(" AZN","")}<small>AZN</small></div></div>`}).join("")}
+function ui(){renderRoutes();renderOrders();
+ const S=PK?PK.S:{};if(dl&&map){map.removeLayer(dl);dl=null}rows=[];
+ if(!S.A||!S.B){$("info").innerHTML=`<div class="mu">"Marşrutlar"dan seç və ya ünvan yaz / xəritədə toxunaraq nöqtələri işarələ. Pinləri sürüşdürmək olar.</div>`;$("drivers").innerHTML="";return}
+ if(!rt){$("info").innerHTML=`<div class="mu">Marşrut hesablanır…</div>`;return}
+ const m=curM=mode==="auto"?autoMode(S.A,S.B):mode;
+ $("info").innerHTML=`<div class="sp"><div><div class="mu">${MODES[m]} · ${rt.real?"yol üzrə":"təxmini"}</div><div class="big">${rt.km.toFixed(1)} km</div><div class="mu">~${Math.round(rt.min)} dəq</div></div><div class="pr" style="font-size:30px">${money(fare(rt.km,m)).replace(" AZN","")}<small>AZN</small></div></div><div class="mu" style="margin-top:8px">Tarif: ${m==="city"?RATES.city+" AZN/km":`${RATES.t1} AZN/km (0–${RATES.t1km} km), ${RATES.t2} AZN/km (${RATES.t1km} km-dən sonra)`}</div>`;
+ rows=match(S.A,S.B);
+ $("drivers").innerHTML=rows.length?rows.map((x,i)=>{const d=x.d;return`<div class="card ${i===selD?"on":""}" onclick="selD=${i};ui()"><div class="sp"><div><b>${near(d.a)} → ${near(d.b)}</b> <span class="mu">${d.demo?"(demo)":"(canlı)"}</span><div class="mu">${plateHTML(d.plate)} ${d.car||""}</div></div><div class="pr">${money(fare(x.dk,m)).replace(" AZN","")}<small>AZN</small></div></div>
+  <div class="sp" style="margin-top:10px"><span class="bd ${d.seats?"ok":"no"}">${d.seats?d.seats+" boş yer":"Dolub"} · ${x.dk.toFixed(0)} km</span><button class="btn pri sm" ${d.seats?"":"disabled"} onclick="event.stopPropagation();order(${i})">Sifariş ver</button></div></div>`}).join(""):`<div class="mu">Bu istiqamətdə yolüstü sürücü tapılmadı. Yuxarıdakı qiymət təxminidir.</div>`;
+ if(selD>=0&&rows[selD]&&map)dl=L.polyline(rows[selD].d.line.pts,{color:"#38bdf8",weight:4,dashArray:"8 8"}).addTo(map)}
+function subAck(id){sub("a-"+id,a=>{const r=orders.find(z=>z.id===id);if(r){r.status=a.ok?"✅ Sürücü qəbul etdi":"❌ Sürücü rədd etdi";LS.set("mt.orders",orders);renderOrders();toast(r.status,!a.ok)}})}
+async function order(i){const x=rows[i],S=PK.S,d=x.d,o={t:"ord",id:Math.random().toString(36).slice(2,9),to:d.plate,pickup:S.A,drop:S.B,pn:near(S.A),dn:near(S.B),km:+x.dk.toFixed(1),price:+fare(x.dk,curM).toFixed(2),ts:Date.now()};
+ if(!await pub("o-"+pk(d.plate),o)){toast("Göndərilmədi, internetə baxın",true);return}
+ orders.unshift({...o,car:d.car||"",status:"Göndərildi, cavab gözlənilir"});LS.set("mt.orders",orders);subAck(o.id);toast("Sifariş sürücüyə göndərildi");go("my");renderOrders()}
+function renderOrders(){$("ol").innerHTML=orders.length?orders.map(o=>`<div class="card"><div class="sp"><div><b>${o.pn} → ${o.dn}</b><div class="mu">${plateHTML(o.to)} ${o.car}</div></div><div class="pr">${money(o.price).replace(" AZN","")}<small>AZN</small></div></div><div style="margin-top:8px;font-weight:700">${o.status}</div></div>`).join(""):`<div class="mu">Hələ sifariş yoxdur.</div>`}
+orders.filter(o=>o.status.startsWith("Göndərildi")).forEach(o=>subAck(o.id));ui();
+</script>
+<script>
+/* ===== ADMOB REKLAM BLOKU (Yalnız Sərnişin tətbiqi) =====
+   Bu hissə yalnız Capacitor (Android/iOS) tətbiqinin içində işə düşür.
+   Brauzerdə / Netlify-da xəta vermədən keçir.
+   Google AdMob panelindən aldığınız real Banner ID-ni aşağıya yazın. */
+(async function initAdMobBanner(){
+  const adMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+  if (!adMob) return;
+  try {
+    await adMob.initialize({});
+    await adMob.showBanner({
+      adId: "BURAYA_ADMOB_BANNER_ID_YAZIN",
+      adSize: "BANNER",
+      position: "BOTTOM_CENTER",
+      margin: 72,
+      isTesting: true
+    });
+  } catch (e) {
+    console.log("AdMob init error:", e);
+  }
+})();
+</script>
+</body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4c627ef0-2e09-403e-9b85-b53fd775f287" data-app-host="app.netlify.com" data-account-tier="free"></script>
